@@ -19,7 +19,8 @@ ui/ui_%.py: %.ui | ui
 	pyuic6 -o $@ $<
 
 Dongsa.ankiaddon: $(FILES)
-	zip -9r $@ $^ ../korean/ -x '../korean/__pycache__/*' '../korean/templates/*' '../korean/web/*'
+	zip -9r $@ $^
+	cd .. && zip -9r anki/$@ korean/ -x 'korean/__pycache__/*' 'korean/templates/*' 'korean/web/*'
 
 clean:
 	-rm -rf ui Dongsa.ankiaddon
